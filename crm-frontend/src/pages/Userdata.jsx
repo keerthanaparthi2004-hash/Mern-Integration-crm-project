@@ -19,7 +19,7 @@ export default function Userdata() {
   };
 
   const handleEdit = async (user) => {
-    const newName = prompt("Pudhu Name:", user.name);
+    const newName = prompt("New Name:", user.name);
     if (newName) {
       await axios.put(`https://crm-backend-x8p5.onrender.com/api/users/update/${user._id}`, { ...user, name: newName }, { headers });
       fetchUsers();
