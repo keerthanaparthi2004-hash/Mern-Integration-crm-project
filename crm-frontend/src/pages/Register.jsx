@@ -14,7 +14,7 @@ export default function Register() {
       return;
     }
     try {
-      await axios.post('http://localhost:5000/api/users/register', form);
+      await axios.post('https://crm-backend-x8p5.onrender.com/api/users/register', form);
       alert("Register Success!");
       navigate('/login');
     } catch (err) {

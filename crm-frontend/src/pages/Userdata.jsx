@@ -7,21 +7,21 @@ export default function Userdata() {
   const headers = { Authorization: `Bearer ${token}` };
 
   const fetchUsers = async () => {
-    const res = await axios.get('http://localhost:5000/api/users/userdata', { headers });
+    const res = await axios.get('https://crm-backend-x8p5.onrender.com/api/users/userdata', { headers });
     setUsers(res.data);
   };
 
   useEffect(() => { fetchUsers(); }, []);
 
   const handleDelete = async (id) => {
-    await axios.delete(`http://localhost:5000/api/users/delete/${id}`, { headers });
+    await axios.delete(`https://crm-backend-x8p5.onrender.com/api/users/delete/${id}`, { headers });
     fetchUsers();
   };
 
   const handleEdit = async (user) => {
     const newName = prompt("Pudhu Name:", user.name);
     if (newName) {
-      await axios.put(`http://localhost:5000/api/users/update/${user._id}`, { ...user, name: newName }, { headers });
+      await axios.put(`https://crm-backend-x8p5.onrender.com/api/users/update/${user._id}`, { ...user, name: newName }, { headers });
       fetchUsers();
     }
   };
